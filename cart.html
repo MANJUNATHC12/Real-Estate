@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Real Estate Cart</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+
+        body {
+            background-color: #f5f5f5;
+            color: #333;
+            padding: 20px;
+        }
+
+        .cart-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        .cart-header {
+            background-color: #2c3e50;
+            color: white;
+            padding: 20px;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .cart-item {
+            display: flex;
+            padding: 20px;
+            border-bottom: 1px solid #eee;
+            align-items: center;
+        }
+
+        .cart-item:last-child {
+            border-bottom: none;
+        }
+
+        .property-image {
+            width: 150px;
+            height: 100px;
+            border-radius: 5px;
+            object-fit: cover;
+            margin-right: 20px;
+        }
+
+        .property-info {
+            flex: 1;
+        }
+
+        .property-title {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 5px;
+            color: #2c3e50;
+        }
+
+        .property-location {
+            color: #7f8c8d;
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+
+        .property-price {
+            font-size: 20px;
+            font-weight: bold;
+            color: #e74c3c;
+        }
+
+        .remove-item {
+            background: none;
+            border: none;
+            color: #e74c3c;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .cart-summary {
+            padding: 20px;
+            background-color: #f9f9f9;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .total-price {
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        .total-price span {
+            color: #e74c3c;
+        }
+
+        .checkout-btn {
+            background-color: #27ae60;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .checkout-btn:hover {
+            background-color: #2ecc71;
+        }
+
+        .empty-cart {
+            padding: 40px;
+            text-align: center;
+            color: #7f8c8d;
+        }
+
+        @media (max-width: 768px) {
+            .cart-item {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .property-image {
+                width: 100%;
+                height: auto;
+                margin-bottom: 15px;
+                margin-right: 0;
+            }
+
+            .cart-summary {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .checkout-btn {
+                width: 100%;
+                margin-top: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="cart-container">
+        <div class="cart-header">
+            Your Saved Properties
+        </div>
+        
+        <!-- Cart Items -->
+        <div class="cart-item" id="cartid">
+            <img src="images/app2.jpg" 
+                 alt="Modern House" class="property-image">
+            <div class="property-info">
+                <div class="property-title">Modern Family Home</div>
+                <div class="property-location">123 Park Avenue, New York</div>
+                <div class="property-price" id="price1">&#8377;2,00,00,000</div>
+            </div>
+            <button class="remove-item" onclick="remove()">Remove</button>
+        </div>
+        
+        <div class="cart-item" id="cartid1">
+            <img src="images/post1.jpg" 
+                 alt="Luxury Villa" class="property-image">
+            <div class="property-info">
+                <div class="property-title">Luxury Villa</div>
+                <div class="property-location">45 Ocean Drive, Miami</div>
+                <div class="property-price" id="price2">&#8377;1,00,000,000</div>
+            </div>
+            <button class="remove-item" onclick="remove1()">Remove</button>
+        </div>
+        
+        <!-- Cart Summary -->
+        <div class="cart-summary">
+            <div class="total-price" >Total: <span id="total"></span></div>
+            <button class="checkout-btn">Schedule Viewings</button>
+        </div>
+        
+        <!-- Empty Cart State (hidden by default) -->
+        <!-- <div class="empty-cart">
+            <p>Your cart is empty</p>
+            <p>Browse properties to add them to your cart</p>
+        </div> -->
+    </div>
+
+    <script> 
+    // let removecart = document.querySelector("carditem");
+    //  document.querySelector(".remove-item").addEventListener("click",remove)
+    //     function remove(){
+    //          document.getElementById("cartid").style.display = "none";
+    //     }
+
+    //     function remove1(){
+    //             document.getElementById("cartid1").style.display = "none";
+    //     }
+    //     let price1 = document.querySelector("#price1");
+    //     let price2 = document.querySelector("#price2");
+    //     const total = price1 + price2;
+    //     document.getElementById("total").innerHTML = total;
+
+
+
+    function remove() {
+    document.getElementById("cartid1").style.display = "none";
+    if(remove = true){
+    total = total-price1;
+    document.getElementById("total").innerHTML = formatCurrency(price2);
+}
+    updateTotal(); // Update total when item is removed
+}
+
+
+
+function updateTotal() {
+    // Get price elements
+    let price1Element = document.querySelector("#price1");
+    let price2Element = document.querySelector("#price2");
+    
+    // Extract numeric values (remove $ and commas, then convert to number)
+    let price1 = parseFloat(price1Element.textContent.replace(/[^0-9.-]/g, '')) || 0;
+    let price2 = parseFloat(price2Element.textContent.replace(/[^0-9.-]/g, '')) || 0;
+    
+    // Calculate total
+    var total = price1 + price2;
+    
+    // Format as currency for display
+    document.getElementById("total").innerHTML = formatCurrency(total);
+}
+
+function formatCurrency(amount) {
+    // Format number as USD currency
+    return '$' + amount.toLocaleString('en-US', {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+    });
+}
+
+// Initialize total when page loads
+document.addEventListener('DOMContentLoaded', updateTotal);
+
+
+
+
+
+
+     </script>
+</body>
+</html>
